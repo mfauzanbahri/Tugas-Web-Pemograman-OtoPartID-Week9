@@ -1,0 +1,68 @@
+### Uji endpoint dengan ekstensi REST Client (VS Code)
+### Jalankan backend dulu: npm run start:dev
+@baseUrl = http://localhost:3000
+
+### 1. GET semua sparepart
+GET {{baseUrl}}/spareparts
+
+### 2. GET satu sparepart (id 1)
+GET {{baseUrl}}/spareparts/1
+
+### 3. POST tambah sparepart baru (berhasil, 201)
+POST {{baseUrl}}/spareparts
+Content-Type: application/json
+
+{
+  "nama": "Kampas Rem Belakang",
+  "merek": "Federal",
+  "kategori": "Rem",
+  "kendaraan": "Yamaha NMAX",
+  "harga": 65000,
+  "toko": "Toko Motor Sejahtera"
+}
+
+### 4. PATCH ubah sparepart (id 1)
+PATCH {{baseUrl}}/spareparts/1
+Content-Type: application/json
+
+{
+  "harga": 52000,
+  "tersedia": false
+}
+
+### 5. DELETE hapus sparepart (id 2)
+DELETE {{baseUrl}}/spareparts/2
+
+### ---------- Skenario error ----------
+
+### 6. Error 404: id tidak ditemukan (NotFoundException)
+GET {{baseUrl}}/spareparts/999
+
+### 7. Error 409: data duplikat (ConflictException)
+POST {{baseUrl}}/spareparts
+Content-Type: application/json
+
+{
+  "nama": "Aki Kering GTZ5S",
+  "merek": "GS Astra",
+  "kategori": "Kelistrikan",
+  "kendaraan": "Honda Beat",
+  "harga": 240000,
+  "toko": "Toko Aki Berkah"
+}
+
+### 8. Error 400: validasi gagal (nama terlalu pendek, kategori salah, harga negatif)
+POST {{baseUrl}}/spareparts
+Content-Type: application/json
+
+{
+  "nama": "Ab",
+  "merek": "NGK",
+  "kategori": "Roket",
+  "kendaraan": "Honda Beat",
+  "harga": -500,
+  "toko": "Toko Sinar"
+}
+
+### 9. Error 400: id bukan angka
+GET {{baseUrl}}/spareparts/abc
